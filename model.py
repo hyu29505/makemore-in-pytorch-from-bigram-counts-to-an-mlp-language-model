@@ -51,8 +51,35 @@ def bigram_probs(N, smoothing=1):
     P = P / P.sum(dim=1, keepdim=True)
     return P
 
-# Step 5 - sample_bigram (not yet solved)
-# TODO: implement
+# Step 5 - sample_bigram
+import torch
+
+def sample_bigram(P, itos, n, seed):
+    g = torch.Generator().manual_seed(seed)
+    names = []
+
+    for _ in range(n):
+        current = 0
+        chars = []
+
+        while True:
+            p = P[current]
+
+            current = torch.multinomial(
+                p,
+                num_samples=1,
+                replacement=True,
+                generator=g
+            ).item()
+
+            if current == 0:
+                break
+
+            chars.append(itos[current])
+
+        names.append(''.join(chars))
+
+    return names
 
 # Step 6 - bigram_nll (not yet solved)
 # TODO: implement
