@@ -45,8 +45,11 @@ def bigram_counts(words, stoi):
 
     return N
 
-# Step 4 - bigram_probs (not yet solved)
-# TODO: implement
+# Step 4 - bigram_probs
+def bigram_probs(N, smoothing=1):
+    P = (N + smoothing).float()
+    P = P / P.sum(dim=1, keepdim=True)
+    return P
 
 # Step 5 - sample_bigram (not yet solved)
 # TODO: implement
