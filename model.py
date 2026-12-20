@@ -29,8 +29,21 @@ def build_vocab(words):
     itos = {i: c for c, i in stoi.items()}
     return stoi, itos
 
-# Step 3 - bigram_counts (not yet solved)
-# TODO: implement
+# Step 3 - bigram_counts
+import torch
+
+def bigram_counts(words, stoi):
+    V = len(stoi)
+    N = torch.zeros((V, V), dtype=torch.int32)
+
+    for w in words:
+        chs = ['.'] + list(w) + ['.']
+        for ch1, ch2 in zip(chs, chs[1:]):
+            i = stoi[ch1]
+            j = stoi[ch2]
+            N[i, j] += 1
+
+    return N
 
 # Step 4 - bigram_probs (not yet solved)
 # TODO: implement
