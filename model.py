@@ -81,8 +81,25 @@ def sample_bigram(P, itos, n, seed):
 
     return names
 
-# Step 6 - bigram_nll (not yet solved)
-# TODO: implement
+# Step 6 - bigram_nll
+import torch
+
+def bigram_nll(P, words, stoi):
+    nll = 0.0
+    count = 0
+
+    for w in words:
+        chs = ['.'] + list(w) + ['.']
+
+        for ch1, ch2 in zip(chs, chs[1:]):
+            i = stoi[ch1]
+            j = stoi[ch2]
+
+            prob = P[i, j]
+            nll += -torch.log(prob).item()
+            count += 1
+
+    return nll / count
 
 # Step 7 - bigram_dataset (not yet solved)
 # TODO: implement
