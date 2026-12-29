@@ -16,8 +16,8 @@ python scaffold.py
 - [x] **4.** bigram_probs
 - [x] **5.** sample_bigram
 - [x] **6.** bigram_nll
-- [ ] **7.** bigram_dataset
-- [ ] **8.** train_neural_bigram
+- [x] **7.** bigram_dataset
+- [x] **8.** train_neural_bigram
 - [ ] **9.** build_context_dataset
 - [ ] **10.** split_words
 - [ ] **11.** MLP
